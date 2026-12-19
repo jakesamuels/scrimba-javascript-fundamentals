@@ -1,3 +1,24 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@400,500&family=Karla:ital,wght@800&display=swap");
+
+:root {
+  --container-background: #1f2937ff;
+  --header-border: #2f3e53ff;
+  --heading-primary: #fff;
+  --heading-hightlight: #10b981ff;
+  --paragraph-primary: #d5d4d8ff;
+  --btn-background: #10b981;
+  --btn-color: #fff;
+  --password-background: #273549ff;
+  --password-color: #5def92ff;
+}
+
+body.dark-mode {
+  --container-background: #ecfdf5ff;
+  --header-border: #d5d4d8ff;
+  --heading-primary: #2b283aff;
+  --paragraph-primary: #6b7280ff;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -9,7 +30,12 @@ html {
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  background: #1c1c1cff;
 }
 
 button {
@@ -18,4 +44,69 @@ button {
   border: none;
   font-family: inherit;
   cursor: pointer;
+  text-align: center;
+}
+
+.container {
+  background: var(--container-background);
+  width: 87.5%;
+  max-width: 600px;
+  padding: 115px 52px;
+}
+
+.header {
+  padding-bottom: 35px;
+  border-bottom: 1px solid var(--header-border);
+}
+
+h1 {
+  font-family: "Karla", Arial, Helvetica, sans-serif;
+  font-size: 40px;
+  line-height: 40px;
+  letter-spacing: -1px;
+  color: var(--heading-primary);
+  margin-bottom: 10px;
+}
+
+h1 .highlight {
+  color: var(--heading-hightlight);
+  display: block;
+}
+
+p {
+  color: var(--paragraph-primary);
+  margin-bottom: 51px;
+}
+
+.generate-btn {
+  background: var(--btn-background);
+  border-radius: 6px;
+  color: var(--btn-color);
+  padding: 9px 18px;
+}
+
+/* PASSWORD OUTPUT */
+.flex-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 35px;
+}
+
+.password {
+  text-align: center;
+  font-weight: 500;
+  color: var(--password-color);
+  background: var(--password-background);
+  border-radius: 6px;
+  padding: 9px 18px;
+  min-height: 39px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .password {
+    max-width: 211px;
+  }
 }
