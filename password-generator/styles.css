@@ -4,7 +4,9 @@
   --container-background: #1f2937ff;
   --header-border: #2f3e53ff;
   --heading-primary: #fff;
-  --heading-hightlight: #10b981ff;
+  --switch-background-primary: #10b981;
+  --switch-background-secondary: #273549ff;
+  --hightlight-color: #10b981ff;
   --paragraph-primary: #d5d4d8ff;
   --btn-background: #10b981;
   --btn-color: #fff;
@@ -12,7 +14,7 @@
   --password-color: #5def92ff;
 }
 
-body.dark-mode {
+body.light-mode {
   --container-background: #ecfdf5ff;
   --header-border: #d5d4d8ff;
   --heading-primary: #2b283aff;
@@ -52,7 +54,74 @@ button {
   width: 87.5%;
   max-width: 600px;
   padding: 115px 52px;
+  position: relative;
 }
+/* The switch - the box around the slider */
+.switch {
+  position: absolute;
+  display: inline-block;
+  width: 37.5px;
+  height: 21.25px;
+  top: 20px;
+  right: 20px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--switch-background-secondary);
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16.25px;
+  width: 16.25px;
+  left: 2.5px;
+  bottom: 2.5px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: var(--switch-background-primary);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--switch-background);
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(16.25px);
+  -ms-transform: translateX(16.25px);
+  transform: translateX(16.25px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 42.5px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* HEADER */
 
 .header {
   padding-bottom: 35px;
@@ -69,7 +138,7 @@ h1 {
 }
 
 h1 .highlight {
-  color: var(--heading-hightlight);
+  color: var(--hightlight-color);
   display: block;
 }
 
@@ -83,6 +152,8 @@ p {
   border-radius: 6px;
   color: var(--btn-color);
   padding: 9px 18px;
+  min-height: 39px;
+  width: 100%;
 }
 
 /* PASSWORD OUTPUT */
@@ -92,6 +163,7 @@ p {
   flex-wrap: wrap;
   gap: 24px;
   padding-top: 35px;
+  margin-bottom: 8px;
 }
 
 .password {
@@ -103,9 +175,22 @@ p {
   padding: 9px 18px;
   min-height: 39px;
   width: 100%;
+  cursor: pointer;
+}
+
+.info-message {
+  display: block;
+  color: var(--paragraph-primary);
+  font-size: 14px;
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none;
 }
 
 @media (min-width: 768px) {
+  .generate-btn,
   .password {
     max-width: 211px;
   }
