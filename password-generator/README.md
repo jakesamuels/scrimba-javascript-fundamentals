@@ -4,6 +4,8 @@ A simple password generator built as part of the Scrimba Frontend Developer cour
 
 The app generates two random passwords, each containing 15 characters, which can be copied to the clipboard with a single click.
 
+![Password Generator (Dark mode)](/password-generator/password-generator.png)
+
 ## Features
 
 - Generates two random 15-character passwords.
