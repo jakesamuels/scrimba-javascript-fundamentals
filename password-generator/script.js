@@ -45,6 +45,10 @@ async function copyToClipboard(passwordEl) {
 
     infoMessage.style.color = "var(--hightlight-color)";
     infoMessage.textContent = "Copied to clipboard!";
+
+    setTimeout(() => {
+      infoMessage.textContent = "";
+    }, 2000);
   } catch (error) {
     console.error(error);
     infoMessage.style.color = "red";
