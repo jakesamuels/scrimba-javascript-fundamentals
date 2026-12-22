@@ -9,28 +9,49 @@
 
   <body>
     <main class="converter">
+      <!-- Rounded switch -->
+      <label class="switch">
+        <input type="checkbox" />
+        <span class="slider round"></span>
+      </label>
+
       <header class="converter-header">
         <h1>Metric/Imperial Unit Conversion</h1>
 
-        <input type="number" id="unit-input" placeholder="Enter a number" />
+        <label id="input-label" for="unit-input"
+          >Enter a value to convert</label
+        >
 
-        <button id="convert-button">Convert</button>
+        <input
+          type="text"
+          class="unit-input"
+          id="unit-input"
+          placeholder="20"
+        />
+
+        <button class="convert-button" id="convert-button">Convert</button>
       </header>
 
       <section class="conversion-results">
         <div class="conversion-card">
           <h2>Length (Meter/Feet)</h2>
-          <p class="conversion-result" id="length-result"></p>
+          <p class="conversion-result" id="length-result">
+            20 meters = 65.617 feet | 20 feet = 6.096
+          </p>
         </div>
 
         <div class="conversion-card">
           <h2>Volume (Liters/Gallons)</h2>
-          <p class="conversion-result" id="volume-result"></p>
+          <p class="conversion-result" id="volume-result">
+            20 litres = 5.283 gallons | 20 gallons = 75.708 litres
+          </p>
         </div>
 
         <div class="conversion-card">
           <h2>Mass (Kilograms/Pounds)</h2>
-          <p class="conversion-result" id="mass-result"></p>
+          <p class="conversion-result" id="mass-result">
+            20 kilos = 44.092 pounds | 20 pounds = 9.072 kilos
+          </p>
         </div>
       </section>
     </main>
