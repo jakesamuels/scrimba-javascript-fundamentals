@@ -1,7 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@400,500,600,900&display=swap");
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: inherit;
+}
+
+:root {
+  --bg-purple: #6943ff;
+  --border-purple: #b295ffff;
+  --text-white: #fff;
+  --text-gray: #3d3d3d;
+  --bg-white: #fff;
+
+  /* CONVERSION RESULTS */
+  --bg-results: #f4f4f4ff;
+  --bg-card: #fff;
+  --card-heading: #5a537bff;
+  --card-text: #353535ff;
+}
+
+body.dark-mode {
+  --bg-results: #1f2937ff;
+  --bg-card: #273549ff;
+  --card-heading: #ccc1ffff;
+  --card-text: #fff;
 }
 
 html {
@@ -9,10 +33,90 @@ html {
 }
 
 body {
-  background-color: #111827;
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #1a1a1a;
+  font-family: Inter, Arial, Helvetica, sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+}
+
+/* MAIN CONTAINER */
+.converter {
+  width: 87.5%;
+  max-width: 550px;
+}
+
+/* HEADER */
+.converter-header {
+  background-color: var(--bg-purple);
+  padding: 34px 51px;
+  text-align: center;
+}
+
+h1 {
+  color: var(--text-white);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.84px;
+  margin-bottom: 30px;
+}
+
+.unit-input {
+  display: block;
+  margin: 0 auto 27px;
+  background: none;
+  border: 1px solid var(--border-purple);
+  border-radius: 5px;
+  color: var(--text-white);
+  font-size: 58px;
+  font-weight: 800;
+  width: 117px;
+  height: 83px;
+  text-align: center;
+}
+
+.unit-input::placeholder {
+  color: var(--text-white);
+}
+
+.convert-button {
+  display: block;
+  margin: 0 auto;
+  background-color: var(--bg-white);
+  border: none;
+  border-radius: 5px;
+  color: var(--text-gray);
+  font-weight: 500;
+  padding: 9px 27.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+/* CONVERSION RESULTS */
+.conversion-results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background-color: var(--bg-results);
+  padding: 36px 25px;
+}
+
+.conversion-card {
+  background: var(--bg-card);
+  padding: 31px 0;
+  text-align: center;
+}
+
+.conversion-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--card-heading);
+  margin-bottom: 9px;
+}
+
+.conversion-card p {
+  font-size: 14px;
+  list-style: 1.5;
+  color: var(--card-text);
 }
