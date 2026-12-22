@@ -12,6 +12,7 @@
   --border-purple: #b295ffff;
   --text-white: #fff;
   --text-gray: #3d3d3d;
+  --text-error: #dc3545;
   --bg-white: #fff;
 
   /* CONVERSION RESULTS */
@@ -45,6 +46,73 @@ body {
 .converter {
   width: 87.5%;
   max-width: 550px;
+  position: relative;
+}
+
+/* MODE SWITCH */
+/* The switch - the box around the slider */
+.switch {
+  position: absolute;
+  display: inline-block;
+  width: 37.5px;
+  height: 21.25px;
+  top: 10px;
+  right: 10px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-card);
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16.25px;
+  width: 16.25px;
+  left: 2.5px;
+  bottom: 2.5px;
+  background-color: var(--bg-purple);
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: var(--bg-card);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #273549ff;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(16.25px);
+  -ms-transform: translateX(16.25px);
+  transform: translateX(16.25px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 42.5px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
 }
 
 /* HEADER */
@@ -60,6 +128,13 @@ h1 {
   font-weight: 800;
   letter-spacing: -0.84px;
   margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: var(--text-white);
 }
 
 .unit-input {
@@ -119,4 +194,8 @@ h1 {
   font-size: 14px;
   list-style: 1.5;
   color: var(--card-text);
+}
+
+.error {
+  color: var(--text-error);
 }
