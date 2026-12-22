@@ -6,7 +6,35 @@
     <link rel="stylesheet" href="index.css" />
     <title>Unit Converter - Metric/Imperial</title>
   </head>
+
   <body>
+    <main class="converter">
+      <header class="converter-header">
+        <h1>Metric/Imperial Unit Conversion</h1>
+
+        <input type="number" id="unit-input" placeholder="Enter a number" />
+
+        <button id="convert-button">Convert</button>
+      </header>
+
+      <section class="conversion-results">
+        <div class="conversion-card">
+          <h2>Length (Meter/Feet)</h2>
+          <p class="conversion-result" id="length-result"></p>
+        </div>
+
+        <div class="conversion-card">
+          <h2>Volume (Liters/Gallons)</h2>
+          <p class="conversion-result" id="volume-result"></p>
+        </div>
+
+        <div class="conversion-card">
+          <h2>Mass (Kilograms/Pounds)</h2>
+          <p class="conversion-result" id="mass-result"></p>
+        </div>
+      </section>
+    </main>
+
     <script src="index.js"></script>
   </body>
 </html>
